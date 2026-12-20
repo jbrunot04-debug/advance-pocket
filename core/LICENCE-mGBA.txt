@@ -1,0 +1,7 @@
+Le dossier core/ contient mGBA compilé en WebAssembly
+(paquet npm @thenick775/mgba-wasm 2.7.1, fork de mGBA par Nicholas Vancise).
+
+mGBA — Copyright (c) Jeffrey Pfau et contributeurs.
+Distribué sous licence Mozilla Public License 2.0 : https://mozilla.org/MPL/2.0/
+Code source : https://github.com/thenick775/mgba (branche feature/wasm)
+              https://github.com/mgba-emu/mgba

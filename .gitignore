@@ -1,0 +1,6 @@
+.DS_Store
+*.gba
+*.gb
+*.gbc
+*.sav
+!core/**

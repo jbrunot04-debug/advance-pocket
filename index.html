@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>AdvancePocket</title>
+  <meta name="description" content="Émulateur Game Boy Advance pour iPhone, basé sur mGBA.">
+  <meta name="theme-color" content="#0f1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AdvancePocket">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-vue="demarrage">
+  <!-- Mesure des zones sûres (encoche, Dynamic Island, barre d'accueil) -->
+  <div id="sonde-safe-area" aria-hidden="true"></div>
+
+  <!-- Écran de démarrage -->
+  <div id="demarrage">
+    <div class="logo-demarrage">
+      <img src="icons/icon-192.png" alt="" width="96" height="96">
+      <h1>AdvancePocket</h1>
+    </div>
+    <p id="statut-demarrage">Chargement…</p>
+    <p id="erreur-demarrage" hidden></p>
+  </div>
+
+  <!-- Bibliothèque -->
+  <main id="vue-bibliotheque" hidden>
+    <header class="entete-bibliotheque">
+      <h1>Bibliothèque</h1>
+      <div class="entete-actions">
+        <button id="bouton-reglages" class="bouton-rond" aria-label="Réglages"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        <button id="bouton-catalogue" class="bouton-rond" aria-label="Catalogue de jeux"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></button>
+        <button id="bouton-importer" class="bouton-pilule" aria-label="Ajouter des jeux">＋<span class="texte-ajouter"> Ajouter</span></button>
+      </div>
+    </header>
+
+    <div id="banniere-installation" class="banniere" hidden>
+      <div>
+        <strong>Installez AdvancePocket</strong>
+        <span>Touchez <b>Partager</b> <span class="icone-partage">⬆︎</span> puis <b>« Sur l'écran d'accueil »</b> pour le plein écran et un fonctionnement hors ligne.</span>
+      </div>
+      <button aria-label="Masquer">✕</button>
+    </div>
+
+    <div id="barre-recherche">
+      <input id="recherche" type="search" placeholder="Rechercher un jeu" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="puces">
+        <button class="puce-tri active" data-tri="recents">Récents</button>
+        <button class="puce-tri" data-tri="nom">A → Z</button>
+        <button class="puce-tri" data-tri="favoris">★ Favoris</button>
+      </div>
+    </div>
+
+    <section id="grille-jeux" aria-label="Jeux"></section>
+
+    <section id="bibliotheque-vide" hidden>
+      <div class="vide-illustration" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></div>
+      <h2>Aucun jeu pour l'instant</h2>
+      <p>Importez vos fichiers <b>.gba</b>, <b>.gbc</b>, <b>.gb</b> ou <b>.zip</b> depuis l'app Fichiers, iCloud Drive ou AirDrop.</p>
+      <button id="bouton-importer-vide" class="bouton-large primaire">Importer un jeu</button>
+      <button id="bouton-catalogue-vide" class="bouton-large">Parcourir le catalogue de jeux gratuits</button>
+      <p class="aide">Vous pouvez aussi importer en même temps vos sauvegardes <b>.sav</b> et patchs <b>.ips/.ups/.bps</b> : ils sont associés automatiquement au jeu du même nom.</p>
+      <p class="aide">Utilisez uniquement des sauvegardes de jeux que vous possédez.</p>
+    </section>
+  </main>
+
+  <!-- Partie en cours -->
+  <section id="vue-jeu" hidden>
+    <div id="cadre-ecran">
+      <canvas id="ecran" width="240" height="160"></canvas>
+      <div id="osd" hidden></div>
+    </div>
+    <div id="controles"></div>
+  </section>
+
+  <!-- Panneau (menus, réglages) -->
+  <div id="sheet-backdrop">
+    <div id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
